@@ -29,7 +29,14 @@ cat >"$P/p.cbl" <<'EOF'
            STOP RUN.
 EOF
 (cd "$P" && "$COBOL" -fcobol-exceptions=EC-ALL -o p p.cbl) >/dev/null 2>&1 || exit 0
-("$P/p" >/dev/null 2>&1; exit $?) 2>/dev/null && exit 0
+# Run in a subshell with stderr discarded so bash's "Aborted" notice for
+# the expected SIGABRT stays out of the build log.
+if (
+    "$P/p" >/dev/null 2>&1
+    exit $?
+) 2>/dev/null; then
+    exit 0
+fi
 echo "ec-occurs-workaround: $COBOL rejects the last OCCURS element; padding tables in the scratch build by one" >&2
 for f in "$TREE"/src/*.cbl; do
     perl -pi -e 's/\bOCCURS\s+(\d+)\s+TIMES\b/"OCCURS ".($1+1)." TIMES"/ge' "$f"
