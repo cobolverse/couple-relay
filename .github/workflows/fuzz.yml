@@ -59,15 +59,23 @@ jobs:
         with:
           path: work/findings
           key: fuzz-corpus-${{ github.run_id }}
+      # AFL++ names queue/crash files id:000000,time:...; upload-artifact
+      # rejects ':' in paths, so ship them as one tarball instead.
+      - name: Pack corpus and crashes
+        if: always()
+        run: |
+          [ -d work ] || exit 0
+          cd work
+          set --
+          for p in findings/main/queue findings/main/crashes findings/main/hangs \
+            findings/main/fuzzer_stats afl.log; do
+            [ -e "$p" ] && set -- "$@" "$p"
+          done
+          [ "$#" -eq 0 ] || tar -czf fuzz-findings.tar.gz "$@"
       - name: Upload corpus and crashes
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: fuzz-findings
-          path: |
-            work/findings/main/queue
-            work/findings/main/crashes
-            work/findings/main/hangs
-            work/findings/main/fuzzer_stats
-            work/afl.log
+          path: work/fuzz-findings.tar.gz
           if-no-files-found: ignore
