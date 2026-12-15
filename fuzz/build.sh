@@ -19,10 +19,18 @@ TREE="$OUT/tree"
 rm -rf "$TREE"
 mkdir -p "$TREE"
 cp -r "$ROOT/Makefile" "$ROOT/src" "$ROOT/scripts" "$TREE/"
-make -s -C "$TREE" relay COBOL="$COBOL" \
+"$ROOT/scripts/ec-occurs-workaround.sh" "$TREE" "$COBOL"
+# Same version stamp as the repo (the scratch tree has no .git or manifest).
+VERSION="$(cd "$ROOT" && scripts/version.sh)"
+make -s -C "$TREE" relay COBOL="$COBOL" VERSION="$VERSION" \
     COBFLAGS="-fcobol-exceptions=EC-ALL -fplugin=$AFL/afl-gcc-pass.so" \
     OBS_LINK="$AFL/afl-compiler-rt.o"
 cp "$TREE/relay" "$OUT/relay-afl"
+# afl-gcc-fast runs plain "gcc" unless told otherwise; images that only ship
+# a versioned driver (gcc-16 next to gcobol-16) need it spelled out.
+if [ -z "${AFL_CC:-}" ] && ! command -v gcc >/dev/null 2>&1; then
+    case "$COBOL" in gcobol-*) export AFL_CC="gcc-${COBOL#gcobol-}" ;; esac
+fi
 AFL_PATH="$AFL" "$AFL/afl-gcc-fast" -O2 -o "$OUT/afl-wrapper" "$HERE/afl-wrapper.c"
 # Seed relay.dat with a few real records so read paths have data to parse.
 T="$(mktemp -d)"
