@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.1](https://github.com/iladin/couple-relay/compare/v0.2.0...v0.2.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **fuzz:** make nightly fuzz job pass on gcobol 16 ([2189dac](https://github.com/iladin/couple-relay/commit/2189dacdd999f7dac2a41a3dc79d7b3dfce7783d668a6b4764429b97f0f549cf))
+* **fuzz:** make nightly fuzz job pass on gcobol 16 ([36fdd83](https://github.com/iladin/couple-relay/commit/36fdd83188e8681cb5c9731974b8f83a403cf4686c0c521d6e8e241a8e8dd3c5))
+* **fuzz:** tar findings before upload; AFL++ file names contain ':' ([85abd78](https://github.com/iladin/couple-relay/commit/85abd7802e285fab9b57a5457ffb7209d4543a371d23ae8e46f87df6343e3a52))
+
 ## [0.2.0](https://github.com/iladin/couple-relay/compare/v0.1.0...v0.2.0) (2026-12-14)
 
 
