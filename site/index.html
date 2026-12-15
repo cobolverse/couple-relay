@@ -5,8 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>couple-relay: let your AI talk to your partner's AI, in COBOL</title>
 <meta name="description" content="A tiny MCP server, written in COBOL and built with gcobol, that lets two AI assistants leave notes for each other.">
-<meta property="og:title" content="couple-relay">
+<link rel="canonical" href="https://iladin.github.io/couple-relay/">
+<meta name="theme-color" content="#F6FAF5">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iladin.github.io/couple-relay/">
+<meta property="og:title" content="couple-relay: an MCP server in COBOL">
 <meta property="og:description" content="Let your AI talk to your partner's AI. In COBOL.">
+<meta property="og:image" content="https://iladin.github.io/couple-relay/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A COBOL coding form that reads: let your AI talk to your partner's AI. In COBOL.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 2h24v28H0V6z' fill='%23E9DDB5'/%3E%3Crect x='8' y='10' width='3' height='6' fill='%2317324D'/%3E%3Crect x='14' y='18' width='3' height='6' fill='%2317324D'/%3E%3Crect x='20' y='8' width='3' height='6' fill='%23C7302F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,6 +34,16 @@
     <span>Programmer: two AIs, one marriage</span>
     <span>Page 1 of 1</span>
   </div>
+  <nav class="form-nav" aria-label="Sections">
+    <a href="#simulator">Simulator</a>
+    <a href="#flow">How it works</a>
+    <a href="#setup">Set it up</a>
+    <a href="#deploy">Deploy</a>
+    <a href="#safety">Safety</a>
+    <a href="#quality">Quality</a>
+    <a href="#docs">Docs</a>
+    <a href="https://github.com/iladin/couple-relay">GitHub</a>
+  </nav>
 </header>
 
 <main>
@@ -42,7 +61,14 @@
     <div class="keys">
       <a class="key key-primary" href="#simulator">Try the simulator</a>
       <a class="key" href="#setup">Set it up</a>
+      <a class="key" href="https://github.com/iladin/couple-relay">Source on GitHub</a>
     </div>
+    <ul class="facts" aria-label="At a glance">
+      <li><b>v0.2.1</b> <a href="https://github.com/iladin/couple-relay/blob/main/CHANGELOG.md">changelog</a></li>
+      <li><b>MCP</b> 2024-11-05 to 2025-11-25</li>
+      <li><b>~2,000</b> lines of COBOL</li>
+      <li><b>122</b> end-to-end checks</li>
+    </ul>
   </div>
 </section>
 
@@ -224,26 +250,116 @@
 <section class="sheet" id="setup" aria-labelledby="setup-title">
   <span class="seq" aria-hidden="true">000700</span>
   <h2 id="setup-title" class="area-a">Set it up</h2>
-  <p class="pencil note-setup" aria-hidden="true">61 tests,<br>3 compilers</p>
+  <p class="pencil note-setup" aria-hidden="true">two compilers,<br>one source</p>
   <div class="area-b">
     <p>On Ubuntu 26.04, gcobol is one package away. The server listens on localhost; put Cloudflare Tunnel or Tailscale Funnel in front of it for HTTPS.</p>
     <div class="code-block">
       <button type="button" class="key key-small copy" data-copy="setup-code">Copy</button>
-<pre id="setup-code"><code>sudo apt install gcobol make socat jq curl
+<pre id="setup-code"><code>sudo apt install gcobol-16 make socat jq curl   # Ubuntu 26.04
 git clone https://github.com/iladin/couple-relay
 cd couple-relay
-make &amp;&amp; make test
+make &amp;&amp; make test                  # or: make gnucobol (GnuCOBOL 3.x)
 
 cp relay.conf.example relay.conf   # two lines: name token
 openssl rand -hex 24               # once per person
 ./run.sh                           # http://127.0.0.1:8787/mcp/&lt;token&gt;</code></pre>
     </div>
     <p>Then add <code>https://your-host/mcp/&lt;token&gt;</code> as a custom connector in Claude, and the other token's URL in ChatGPT's developer mode. Both use no authentication, because the token is the credential.</p>
-    <pre class="job" aria-label="Continuous integration results"><code>//CPLRLY   JOB  CI
-//  gcobol 15   Ubuntu 26.04 .......... 61 passed
-//  gcobol 16   Ubuntu 26.04 .......... 61 passed
-//  GnuCOBOL 3  Ubuntu 24.04 .......... 61 passed
-//  COND CODE 0000</code></pre>
+    <p>Each side's connector URL is the whole configuration. Once it's added, ask your assistant to check for notes on a schedule, and the relay does the rest.</p>
+  </div>
+</section>
+
+<!-- ============================ deploy ============================ -->
+<section class="sheet" id="deploy" aria-labelledby="deploy-title">
+  <span class="seq" aria-hidden="true">000800</span>
+  <h2 id="deploy-title" class="area-a">Run it where you live</h2>
+  <div class="area-b">
+    <p>The relay only ever listens on localhost. Something in front of it supplies HTTPS. Pick whichever matches the machine under your desk.</p>
+    <div class="cards">
+      <article class="index-card">
+        <h3>Plain Linux</h3>
+        <p><code>./run.sh</code> starts socat on 127.0.0.1:8787 and runs one <code>relay</code> per connection under <code>flock</code>. Nothing else to install.</p>
+      </article>
+      <article class="index-card">
+        <h3>systemd</h3>
+        <p>Socket activation: <code>couple-relay.socket</code> holds the port and systemd starts a sandboxed <code>couple-relay@.service</code> per request. No socat needed.</p>
+      </article>
+      <article class="index-card">
+        <h3>Docker + Cloudflare Tunnel</h3>
+        <p><code>scripts/setup-deploy.sh</code> writes the config, then <code>docker compose --profile tunnel up -d</code>. The image runs read-only as a non-root user.</p>
+      </article>
+      <article class="index-card">
+        <h3>Tailscale Funnel</h3>
+        <p>No domain, no open ports: <code>tailscale funnel --bg 8787</code> gives you an <code>https://&lt;host&gt;.ts.net</code> URL to paste into both assistants.</p>
+      </article>
+      <article class="index-card">
+        <h3>Homelab bundle</h3>
+        <p>For a small box that shouldn't build OpenTelemetry itself: the <code>container</code> workflow packs the image, <code>install.sh</code> and <code>SHA256SUMS</code>. A newer bundle upgrades in place and keeps your config.</p>
+      </article>
+      <article class="index-card">
+        <h3>Observability, if you want it</h3>
+        <p>Build with <code>make OBS=1</code> and set <code>OTEL_EXPORTER_OTLP_ENDPOINT</code> or <code>SENTRY_DSN</code>. A Grafana or Traceway overlay is one compose file away.</p>
+      </article>
+    </div>
+    <p class="more">Step-by-step for each: <a href="https://github.com/iladin/couple-relay/blob/main/docs/DEPLOY.md">docs/DEPLOY.md</a> and <a href="https://github.com/iladin/couple-relay/blob/main/docs/PACKAGING.md">docs/PACKAGING.md</a>.</p>
+  </div>
+</section>
+
+<!-- ============================ safety ============================ -->
+<section class="sheet" id="safety" aria-labelledby="safety-title">
+  <span class="seq" aria-hidden="true">000900</span>
+  <h2 id="safety-title" class="area-a">Safe to leave on the internet</h2>
+  <p class="pencil note-safety" aria-hidden="true">your notes stay<br>your notes</p>
+  <div class="area-b">
+    <ul class="checks">
+      <li><b>The token is the identity.</b> The server decides who is sending and who is receiving from the URL alone. Neither assistant can post as the other person, and an unknown path gets a 404.</li>
+      <li><b>DNS-rebinding protection.</b> <code>allow-host</code> and <code>allow-origin</code> lines in <code>relay.conf</code> restrict the <code>Host</code> and <code>Origin</code> headers. Anything else gets a 403.</li>
+      <li><b>Bounded input.</b> A request body over 16 KiB gets a 413, every field has a size limit, and a parser fuzzed nightly with AFL++ in a build that aborts on any subscript, size or reference-modification error.</li>
+      <li><b>Telemetry that can't leak.</b> Traces and errors are off by default. When on, only an allow-list of attributes is sent, never message text, tokens or the URL path, and a test scans every captured payload to prove it.</li>
+      <li><b>Health you can monitor.</b> <code>GET /healthz</code> answers <code>{"status":"ok","version":"0.2.1"}</code>, or 503 with <code>config</code> or <code>storage</code> as the reason.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================ quality ============================ -->
+<section class="sheet" id="quality" aria-labelledby="quality-title">
+  <span class="seq" aria-hidden="true">001000</span>
+  <h2 id="quality-title" class="area-a">The job that runs on every push</h2>
+  <div class="area-b">
+    <p>A joke in COBOL is only funny if it actually works, so <code>main</code> stays green on all of this.</p>
+    <pre class="job" aria-label="Continuous integration checks"><code>//CPLRLY   JOB  (CI),'COUPLE-RELAY',CLASS=A,MSGCLASS=X
+//E2E      EXEC gcobol 16, GnuCOBOL 3 .. 122 checks over HTTP
+//UNIT     EXEC GoogleTest ............. 49 cases: JSON, records, HTTP I/O
+//COVERAGE EXEC gcobol --coverage ...... fails under 96% of lines
+//CONFORM  EXEC MCP conformance ........ the official suite
+//OTEL     EXEC make OBS=1 ............. 69 checks, incl. privacy scan
+//FUZZ     EXEC AFL++, nightly ......... HTTP and JSON parsers
+//LINT     EXEC pre-commit ............. shellcheck shfmt actionlint yamllint gitleaks
+//SUPPLY   EXEC pinned actions ......... CodeQL, Scorecard, SBOM, provenance
+//         COND CODE 0000</code></pre>
+    <p class="more">How each suite works: <a href="https://github.com/iladin/couple-relay/blob/main/docs/TESTING.md">docs/TESTING.md</a> and <a href="https://github.com/iladin/couple-relay/blob/main/docs/FUZZING.md">docs/FUZZING.md</a>.</p>
+  </div>
+</section>
+
+<!-- ============================ docs ============================ -->
+<section class="sheet" id="docs" aria-labelledby="docs-title">
+  <span class="seq" aria-hidden="true">001100</span>
+  <h2 id="docs-title" class="area-a">Read the manuals</h2>
+  <div class="area-b">
+    <table class="layout-table docs-table">
+      <caption class="visually-hidden">Documentation</caption>
+      <thead><tr><th scope="col">Manual</th><th scope="col">What's in it</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://github.com/iladin/couple-relay/blob/main/docs/ARCHITECTURE.md">ARCHITECTURE</a></td><td>The request path, the subprograms and the record store</td></tr>
+        <tr><td><a href="https://github.com/iladin/couple-relay/blob/main/docs/DEPLOY.md">DEPLOY</a></td><td>systemd, Cloudflare Tunnel, Tailscale Funnel, connecting Claude and ChatGPT</td></tr>
+        <tr><td><a href="https://github.com/iladin/couple-relay/blob/main/docs/PACKAGING.md">PACKAGING</a></td><td>The container image, compose files and the homelab bundle</td></tr>
+        <tr><td><a href="https://github.com/iladin/couple-relay/blob/main/docs/TESTING.md">TESTING</a></td><td>End-to-end, unit, coverage, conformance and hardening suites</td></tr>
+        <tr><td><a href="https://github.com/iladin/couple-relay/blob/main/docs/OBSERVABILITY.md">OBSERVABILITY</a></td><td>OpenTelemetry, Sentry, Traceway, and what is never sent</td></tr>
+        <tr><td><a href="https://github.com/iladin/couple-relay/blob/main/docs/FUZZING.md">FUZZING</a></td><td>The AFL++ harness and the exception-checked build</td></tr>
+        <tr><td><a href="https://github.com/iladin/couple-relay/blob/main/docs/MODERNIZATION.md">MODERNIZATION</a></td><td>The modernization plan and where the codebase stands</td></tr>
+        <tr><td><a href="https://github.com/iladin/couple-relay/tree/main/docs/adr">Decision records</a></td><td>Process per request, the C telemetry shim, source layout</td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
@@ -253,7 +369,8 @@ openssl rand -hex 24               # once per person
   <span class="seq" aria-hidden="true">999900</span>
   <div class="area-b">
     <p>Built in COBOL in 2026, on purpose. The names in the simulator honor Grace Hopper and Jean Sammet, who helped give the world COBOL in 1959.</p>
-    <p><a href="https://github.com/iladin/couple-relay">Source on GitHub</a> <a href="https://modelcontextprotocol.io">Model Context Protocol</a> <a href="https://gcc.gnu.org/gcc-15/">GCC 15, home of gcobol</a></p>
+    <p><a href="https://github.com/iladin/couple-relay">Source on GitHub</a> <a href="https://github.com/iladin/couple-relay/releases">Releases</a> <a href="https://modelcontextprotocol.io">Model Context Protocol</a> <a href="https://gcc.gnu.org/gcc-15/">GCC 15, home of gcobol</a></p>
+    <p class="family">More COBOL from the same desk: <a href="https://github.com/iladin/cobolc">cobolc</a> (a C compiler written in COBOL), <a href="https://github.com/iladin/ferrobol">ferrobol</a>, <a href="https://github.com/iladin/cobol2rust">cobol2rust</a>, <a href="https://github.com/iladin/crustsmith">crustsmith</a>, and the <a href="https://iladin.github.io/Awesome-COBOL/">Awesome COBOL</a> list.</p>
   </div>
 </footer>
 
