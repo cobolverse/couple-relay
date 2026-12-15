@@ -22,7 +22,14 @@ TREE="$OUT/tree"
 rm -rf "$TREE"
 mkdir -p "$TREE"
 cp -r "$ROOT/Makefile" "$ROOT/src" "$ROOT/scripts" "$TREE/"
-make -s -C "$TREE" relay COBOL="$COBOL" COBFLAGS="-fcobol-exceptions=EC-ALL" >&2 || {
+
+"$ROOT/scripts/ec-occurs-workaround.sh" "$TREE" "$COBOL"
+
+# The scratch tree has no .git or release manifest, so stamp the version the
+# repo itself reports; otherwise the build falls back to 0.1.0 and the e2e
+# version checks fail.
+VERSION="$(cd "$ROOT" && scripts/version.sh)"
+make -s -C "$TREE" relay COBOL="$COBOL" COBFLAGS="-fcobol-exceptions=EC-ALL" VERSION="$VERSION" >&2 || {
     echo "build failed"
     exit 2
 }

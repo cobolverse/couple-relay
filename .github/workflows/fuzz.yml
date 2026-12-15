@@ -16,6 +16,10 @@ permissions:
 
 env:
   AFL_TAG: v4.34c
+  # The image has only versioned drivers (gcc-16/g++-16, no plain gcc), and
+  # afl-cc defaults to "gcc", so AFL++'s own test_build fails without these.
+  AFL_CC: gcc-16
+  AFL_CXX: g++-16
 
 jobs:
   fuzz:
