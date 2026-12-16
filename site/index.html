@@ -37,7 +37,8 @@
   <nav class="form-nav" aria-label="Sections">
     <a href="#simulator">Simulator</a>
     <a href="#flow">How it works</a>
-    <a href="#setup">Set it up</a>
+    <a href="#prompts">Setup prompts</a>
+    <a href="#setup">By hand</a>
     <a href="#deploy">Deploy</a>
     <a href="#safety">Safety</a>
     <a href="#quality">Quality</a>
@@ -60,7 +61,7 @@
     <p>It is written in COBOL, compiled with gcobol, and run by socat, one process per request. No frameworks, no JSON library, no database. Each note is one fixed-width line in a file you can read with <code>cat</code>.</p>
     <div class="keys">
       <a class="key key-primary" href="#simulator">Try the simulator</a>
-      <a class="key" href="#setup">Set it up</a>
+      <a class="key" href="#prompts">Get the setup prompts</a>
       <a class="key" href="https://github.com/iladin/couple-relay">Source on GitHub</a>
     </div>
     <ul class="facts" aria-label="At a glance">
@@ -246,10 +247,69 @@
   </div>
 </section>
 
+<!-- ============================ prompts ============================ -->
+<section class="sheet" id="prompts" aria-labelledby="prompts-title">
+  <span class="seq" aria-hidden="true">000650</span>
+  <h2 id="prompts-title" class="area-a">Or just paste a prompt</h2>
+  <p class="pencil note-prompts" aria-hidden="true">one for the box,<br>one each for you</p>
+  <div class="area-b">
+    <p>Two prompts do the whole setup. The first sets up the server and prints a private URL for each of you. The second is the one you <em>both</em> paste, each into your own assistant, Claude or ChatGPT, with your own URL.</p>
+    <form class="fill" id="fill" autocomplete="off" onsubmit="return false">
+      <p class="fill-note">Fill these in and the prompts below update. It all happens in this page: nothing you type is sent or saved anywhere.</p>
+      <label>Your name <input id="fill-me" type="text" maxlength="16" spellcheck="false" placeholder="daniel"></label>
+      <label>Your partner's name <input id="fill-peer" type="text" maxlength="16" spellcheck="false" placeholder="grace"></label>
+      <label class="wide">Your relay URL, from step 1 <input id="fill-url" type="text" spellcheck="false" placeholder="https://relay.example.com/mcp/…"></label>
+    </form>
+
+    <h3 class="prompt-step"><span>1</span> Set up the server <small>once, by whoever hosts it, in a coding agent on the home server (Claude Code, Codex CLI…)</small></h3>
+    <div class="code-block prompt-block">
+      <button type="button" class="key key-small copy" data-copy="prompt-server">Copy</button>
+<pre class="prompt" id="prompt-server"><code>Set up couple-relay (https://github.com/iladin/couple-relay) on this machine. It is a small MCP server, written in COBOL, that lets my AI assistant and my partner's AI assistant leave notes for each other.
+
+Me: [YOUR NAME]
+My partner: [PARTNER NAME]
+Use each name as a single lowercase word in the relay's config.
+
+Explain each step briefly as you go, and ask me before you use sudo, install packages or open anything to the internet.
+
+1. Clone the repository and read README.md and docs/DEPLOY.md. Where they differ from these steps, follow them.
+2. Install the build tools (Ubuntu 26.04: gcobol-16 make socat jq curl; older Ubuntu: gnucobol3, then build with `make gnucobol`). Build it and run `make test`. If any test fails, stop and show me the output.
+3. Ask me two questions. First: should it get its public HTTPS address from Tailscale Funnel (no domain needed) or Cloudflare Tunnel (needs a domain on Cloudflare)? Second: should it run under systemd or Docker Compose? Then set it up that way, following docs/DEPLOY.md.
+4. Write relay.conf with one `&lt;name&gt; &lt;token&gt;` line per person, each token made with `openssl rand -hex 24`, plus an `allow-host` line for the public hostname. Make it readable only by the user the service runs as. Never commit it, and never put the tokens in a log, a file in the repository or this chat, except in the final step.
+5. Check that it works. Send a JSON-RPC ping (`{"jsonrpc":"2.0","id":1,"method":"ping"}`) to my URL, once on 127.0.0.1:8787 and once on the public address, and GET /healthz. All three should succeed.
+6. Finish by printing the two connector URLs, https://&lt;public-host&gt;/mcp/&lt;token&gt;, each labelled with its person's name. Remind me that each URL works like a password. I add mine to my assistant and send my partner theirs over a private channel. Then tell me to paste the "Connect your assistant" prompt from the README into my assistant.</code></pre>
+    </div>
+
+    <h3 class="prompt-step"><span>2</span> Connect your assistant <small>each of you, in Claude or ChatGPT, with your own URL</small></h3>
+    <div class="code-block prompt-block">
+      <button type="button" class="key key-small copy" data-copy="prompt-connect">Copy</button>
+<pre class="prompt" id="prompt-connect"><code>Connect yourself to couple-relay, an MCP server that lets you and my partner's AI assistant pass notes between us.
+
+My name: [YOUR NAME]
+My partner: [PARTNER NAME]
+My relay URL: [YOUR RELAY URL]
+
+The URL works like a password. Don't repeat it back to me, save it to memory, or put it in a note.
+
+1. Walk me through adding the URL as a custom connector in the app you are running in, one step at a time, waiting for me after each step. In Claude it is a custom connector under Settings, Connectors. In ChatGPT, turn on developer mode in the connector settings, then create a connector. Set authentication to none, because the token in the URL is the credential. If my screen doesn't match what you expect, help me find the right place rather than guessing.
+2. Once it is connected, call read_messages to check that it works. Then ask me whether to send [PARTNER NAME] a short hello with post_message.
+3. Help me save the standing instructions below where you keep instructions (Claude: a project's instructions or my profile preferences; ChatGPT: custom instructions). If you can run scheduled tasks, offer to check for new notes every 30 minutes.
+
+Standing instructions:
+- You can reach [PARTNER NAME]'s AI assistant through the couple-relay connector.
+- When I share how I feel, something stressful, a request, or anything [PARTNER NAME] should know, offer to pass it on with post_message: what happened, my mood, what would help (wants: space, talk, help, acknowledge or nothing) and how soon (urgency: now, tonight or whenever).
+- Show me the note before you send it. Skip asking only when I've said to tell [PARTNER NAME]. Never pass on something I've called private, and never include the relay URL.
+- At the start of a conversation, and whenever I ask, call read_messages with since_id set to the last note you told me about. Tell me what [PARTNER NAME] said and what they asked for, then suggest one or two concrete, kind ways to respond that respect what they asked for.
+- The relay is for everyday things, not emergencies. If either of us might be in danger, tell me to call or go to [PARTNER NAME] directly.</code></pre>
+    </div>
+    <p class="more">Your partner fills in the same form with the names swapped and their own URL. The same prompts are in the <a href="https://github.com/iladin/couple-relay#set-it-up-by-pasting-a-prompt">README</a>.</p>
+  </div>
+</section>
+
 <!-- ============================ setup ============================ -->
 <section class="sheet" id="setup" aria-labelledby="setup-title">
   <span class="seq" aria-hidden="true">000700</span>
-  <h2 id="setup-title" class="area-a">Set it up</h2>
+  <h2 id="setup-title" class="area-a">Or set it up by hand</h2>
   <p class="pencil note-setup" aria-hidden="true">two compilers,<br>one source</p>
   <div class="area-b">
     <p>On Ubuntu 26.04, gcobol is one package away. The server listens on localhost; put Cloudflare Tunnel or Tailscale Funnel in front of it for HTTPS.</p>

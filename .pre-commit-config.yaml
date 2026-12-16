@@ -46,3 +46,12 @@ repos:
     rev: v8.28.0
     hooks:
       - id: gitleaks
+
+  - repo: local
+    hooks:
+      - id: prompts-in-sync
+        name: paste-in prompts match in README and site
+        entry: python3 scripts/check-prompts.py
+        language: system
+        pass_filenames: false
+        files: ^(README\.md|site/index\.html|scripts/check-prompts\.py)$

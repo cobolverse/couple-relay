@@ -429,6 +429,32 @@
   renderAnatomy(makeRecord(1, "grace", "jean", "2026-12-05T19:14:45-08:00",
     { message: "Rough day. The dishwasher flooded and I'm done.", mood: "tired", wants: "help", urgency: "tonight" }), false);
 
+  /* ---------------------------------------------------------------- prompts */
+  /* Fill the paste-in prompts' [PLACEHOLDERS] in the page. Nothing is stored or sent. */
+  (() => {
+    const fields = {
+      "[YOUR NAME]": $("#fill-me"),
+      "[PARTNER NAME]": $("#fill-peer"),
+      "[YOUR RELAY URL]": $("#fill-url"),
+    };
+    const codes = $$("pre.prompt code");
+    if (!codes.length || !fields["[YOUR NAME]"]) return;
+    const templates = codes.map((c) => c.textContent);
+    const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const render = () => {
+      codes.forEach((code, i) => {
+        let out = esc(templates[i]);
+        for (const [key, input] of Object.entries(fields)) {
+          const v = input.value.trim();
+          out = out.split(key).join(v ? `<span class="filled">${esc(v)}</span>` : `<mark>${key}</mark>`);
+        }
+        code.innerHTML = out;
+      });
+    };
+    Object.values(fields).forEach((f) => f.addEventListener("input", render));
+    render();
+  })();
+
   /* ---------------------------------------------------------------- copy */
   $$(".copy").forEach((b) => {
     b.addEventListener("click", async () => {
