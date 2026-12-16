@@ -176,6 +176,7 @@ h3 { font: 600 1rem/1.3 var(--mono); margin: 1.5rem 0 0.5rem; }
   .note-record { top: 4rem; transform: rotate(4deg); }
   .note-setup { top: 7rem; transform: rotate(-3deg); }
   .note-safety { top: 5rem; transform: rotate(3deg); }
+  .note-prompts { top: 5rem; transform: rotate(-4deg); }
 }
 
 /* ------------------------------------------------------------------ keys */
@@ -558,6 +559,34 @@ h3 { font: 600 1rem/1.3 var(--mono); margin: 1.5rem 0 0.5rem; }
 .checks b { font-family: var(--mono); font-size: 0.9rem; font-weight: 600; }
 .docs-table td:first-child a { font-weight: 600; }
 .family { margin-top: 1.25rem; }
+
+/* ------------------------------------------------------------------ prompts */
+.fill {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 1.25rem;
+  margin: 1.5rem 0 0.5rem; padding: 1rem 1.1rem 1.1rem;
+  background: var(--white); border: 1.5px dashed var(--grid-strong);
+}
+.fill-note { grid-column: 1 / -1; margin: 0; font-size: 0.92rem; color: var(--ink-soft); }
+.fill label { display: flex; flex-direction: column; gap: 0.3rem; font: 600 0.78rem/1.3 var(--mono); }
+.fill label.wide { grid-column: 1 / -1; }
+.fill input {
+  font: 500 0.95rem/1.4 var(--mono); color: var(--ink);
+  padding: 0.5rem 0.6rem; border: 1.5px solid var(--ink); border-radius: 0; background: var(--paper);
+}
+.prompt-step { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.6rem; margin-top: 2rem; font-size: 1.05rem; }
+.prompt-step span {
+  display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem;
+  border: 2px solid var(--pencil); border-radius: 50%; color: var(--pencil);
+  font: 700 1rem/1 var(--hand); transform: rotate(-6deg);
+}
+.prompt-step small { flex-basis: 100%; font: 400 0.85rem/1.4 var(--serif); color: var(--ink-soft); }
+.prompt-block pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 26rem; overflow-y: auto; padding-right: 5rem; }
+.prompt mark { background: rgba(199, 48, 47, 0.12); color: var(--pencil); padding: 0 0.15em; }
+.prompt .filled { background: rgba(127, 181, 138, 0.22); }
+@media (max-width: 760px) {
+  .fill { grid-template-columns: 1fr; }
+  .prompt-block pre { padding-right: 1.1rem; padding-top: 3rem; }
+}
 
 @media (max-width: 960px) {
   .sim { grid-template-columns: minmax(0, 1fr); }
