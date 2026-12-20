@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 env:
-  IMAGE: ghcr.io/iladin/couple-relay
+  IMAGE: ghcr.io/cobolverse/couple-relay
 
 jobs:
   # SHA-256 WORKAROUND (see docs/PACKAGING.md): checkout in a git-less container,
