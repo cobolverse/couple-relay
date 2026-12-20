@@ -24,7 +24,7 @@ services:
         condition: service_started
 
   otel-collector:
-    image: otel/opentelemetry-collector-contrib:0.166.0
+    image: otel/opentelemetry-collector-contrib:0.167.0
     command:
       - --config=/etc/otelcol/config.yaml
       - --set=receivers.otlp.protocols.http.endpoint=0.0.0.0:4318
@@ -46,7 +46,7 @@ services:
     restart: unless-stopped
 
   lgtm:
-    image: grafana/otel-lgtm:0.42.0
+    image: grafana/otel-lgtm:0.43.0
     ports:
       - "127.0.0.1:3000:3000" # Grafana
     volumes:

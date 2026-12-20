@@ -28,7 +28,7 @@ services:
   traceway:
     # Single container, embedded SQLite. Pinned; Dependabot's docker-compose
     # ecosystem proposes upgrades. Read the release notes before taking one.
-    image: ghcr.io/tracewayapp/traceway:v2.1.20-sqlite
+    image: ghcr.io/tracewayapp/traceway:v2.1.21-sqlite
     environment:
       JWT_SECRET: ${TRACEWAY_JWT_SECRET:?run scripts/setup-traceway.sh or set TRACEWAY_JWT_SECRET in deploy/.env}
       BOOTSTRAP_FILE: /etc/traceway/bootstrap.yaml
