@@ -1,6 +1,6 @@
 [Unit]
 Description=couple-relay MCP request handler (%i)
-Documentation=https://github.com/iladin/couple-relay/blob/main/docs/PACKAGING.md
+Documentation=https://github.com/cobolverse/couple-relay/blob/main/docs/PACKAGING.md
 
 [Service]
 # One instance per accepted connection. stdin/stdout are the TCP socket.

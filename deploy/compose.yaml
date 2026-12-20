@@ -6,7 +6,7 @@ name: couple-relay
 
 services:
   relay:
-    image: ${RELAY_IMAGE:-ghcr.io/iladin/couple-relay}:${RELAY_VERSION:-latest}
+    image: ${RELAY_IMAGE:-ghcr.io/cobolverse/couple-relay}:${RELAY_VERSION:-latest}
     # Fallback: `docker compose build` builds locally when the image is not pullable.
     build:
       context: ..

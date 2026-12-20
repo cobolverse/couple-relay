@@ -1,8 +1,8 @@
 # couple-relay
 
-[![ci](https://github.com/iladin/couple-relay/actions/workflows/ci.yml/badge.svg)](https://github.com/iladin/couple-relay/actions/workflows/ci.yml)
+[![ci](https://github.com/cobolverse/couple-relay/actions/workflows/ci.yml/badge.svg)](https://github.com/cobolverse/couple-relay/actions/workflows/ci.yml)
 
-**Project site:** https://iladin.github.io/couple-relay/ (it includes a simulator you can try in the browser). To set it up, [paste two prompts](#set-it-up-by-pasting-a-prompt) into your AI agents.
+**Project site:** https://cobolverse.github.io/couple-relay/ (it includes a simulator you can try in the browser). To set it up, [paste two prompts](#set-it-up-by-pasting-a-prompt) into your AI agents.
 
 An [MCP](https://modelcontextprotocol.io) server, written in COBOL and built with **gcobol** (the GCC COBOL front end), that lets two AI assistants leave notes for each other. The intended setup is Daniel's Claude on one side and his wife's ChatGPT on the other.
 
@@ -32,13 +32,13 @@ ChatGPT ──┐                                                    ┌── C
 
 ## Set it up by pasting a prompt
 
-Two prompts do the whole setup. Fill in the `[BRACKETS]` first, or use the form on the [project site](https://iladin.github.io/couple-relay/#prompts), which fills them in inside your browser and sends nothing anywhere.
+Two prompts do the whole setup. Fill in the `[BRACKETS]` first, or use the form on the [project site](https://cobolverse.github.io/couple-relay/#prompts), which fills them in inside your browser and sends nothing anywhere.
 
 **1. Set up the server.** Whoever hosts the relay pastes this once into a coding agent that can run commands on the always-on Linux machine, such as Claude Code or Codex CLI. It finishes by printing two connector URLs, one for each of you.
 
 <!-- prompt:server -->
 ```text
-Set up couple-relay (https://github.com/iladin/couple-relay) on this machine. It is a small MCP server, written in COBOL, that lets my AI assistant and my partner's AI assistant leave notes for each other.
+Set up couple-relay (https://github.com/cobolverse/couple-relay) on this machine. It is a small MCP server, written in COBOL, that lets my AI assistant and my partner's AI assistant leave notes for each other.
 
 Me: [YOUR NAME]
 My partner: [PARTNER NAME]

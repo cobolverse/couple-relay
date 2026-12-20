@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>couple-relay: let your AI talk to your partner's AI, in COBOL</title>
 <meta name="description" content="A tiny MCP server, written in COBOL and built with gcobol, that lets two AI assistants leave notes for each other.">
-<link rel="canonical" href="https://iladin.github.io/couple-relay/">
+<link rel="canonical" href="https://cobolverse.github.io/couple-relay/">
 <meta name="theme-color" content="#F6FAF5">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://iladin.github.io/couple-relay/">
+<meta property="og:url" content="https://cobolverse.github.io/couple-relay/">
 <meta property="og:title" content="couple-relay: an MCP server in COBOL">
 <meta property="og:description" content="Let your AI talk to your partner's AI. In COBOL.">
-<meta property="og:image" content="https://iladin.github.io/couple-relay/og.png">
+<meta property="og:image" content="https://cobolverse.github.io/couple-relay/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A COBOL coding form that reads: let your AI talk to your partner's AI. In COBOL.">
@@ -43,7 +43,7 @@
     <a href="#safety">Safety</a>
     <a href="#quality">Quality</a>
     <a href="#docs">Docs</a>
-    <a href="https://github.com/iladin/couple-relay">GitHub</a>
+    <a href="https://github.com/cobolverse/couple-relay">GitHub</a>
   </nav>
 </header>
 
@@ -62,10 +62,10 @@
     <div class="keys">
       <a class="key key-primary" href="#simulator">Try the simulator</a>
       <a class="key" href="#prompts">Get the setup prompts</a>
-      <a class="key" href="https://github.com/iladin/couple-relay">Source on GitHub</a>
+      <a class="key" href="https://github.com/cobolverse/couple-relay">Source on GitHub</a>
     </div>
     <ul class="facts" aria-label="At a glance">
-      <li><b>v0.2.1</b> <a href="https://github.com/iladin/couple-relay/blob/main/CHANGELOG.md">changelog</a></li>
+      <li><b>v0.2.1</b> <a href="https://github.com/cobolverse/couple-relay/blob/main/CHANGELOG.md">changelog</a></li>
       <li><b>MCP</b> 2024-11-05 to 2025-11-25</li>
       <li><b>~2,000</b> lines of COBOL</li>
       <li><b>122</b> end-to-end checks</li>
@@ -264,7 +264,7 @@
     <h3 class="prompt-step"><span>1</span> Set up the server <small>once, by whoever hosts it, in a coding agent on the home server (Claude Code, Codex CLI…)</small></h3>
     <div class="code-block prompt-block">
       <button type="button" class="key key-small copy" data-copy="prompt-server">Copy</button>
-<pre class="prompt" id="prompt-server"><code>Set up couple-relay (https://github.com/iladin/couple-relay) on this machine. It is a small MCP server, written in COBOL, that lets my AI assistant and my partner's AI assistant leave notes for each other.
+<pre class="prompt" id="prompt-server"><code>Set up couple-relay (https://github.com/cobolverse/couple-relay) on this machine. It is a small MCP server, written in COBOL, that lets my AI assistant and my partner's AI assistant leave notes for each other.
 
 Me: [YOUR NAME]
 My partner: [PARTNER NAME]
@@ -302,7 +302,7 @@ Standing instructions:
 - At the start of a conversation, and whenever I ask, call read_messages with since_id set to the last note you told me about. Tell me what [PARTNER NAME] said and what they asked for, then suggest one or two concrete, kind ways to respond that respect what they asked for.
 - The relay is for everyday things, not emergencies. If either of us might be in danger, tell me to call or go to [PARTNER NAME] directly.</code></pre>
     </div>
-    <p class="more">Your partner fills in the same form with the names swapped and their own URL. The same prompts are in the <a href="https://github.com/iladin/couple-relay#set-it-up-by-pasting-a-prompt">README</a>.</p>
+    <p class="more">Your partner fills in the same form with the names swapped and their own URL. The same prompts are in the <a href="https://github.com/cobolverse/couple-relay#set-it-up-by-pasting-a-prompt">README</a>.</p>
   </div>
 </section>
 
@@ -316,7 +316,7 @@ Standing instructions:
     <div class="code-block">
       <button type="button" class="key key-small copy" data-copy="setup-code">Copy</button>
 <pre id="setup-code"><code>sudo apt install gcobol-16 make socat jq curl   # Ubuntu 26.04
-git clone https://github.com/iladin/couple-relay
+git clone https://github.com/cobolverse/couple-relay
 cd couple-relay
 make &amp;&amp; make test                  # or: make gnucobol (GnuCOBOL 3.x)
 
@@ -361,7 +361,7 @@ openssl rand -hex 24               # once per person
         <p>Build with <code>make OBS=1</code> and set <code>OTEL_EXPORTER_OTLP_ENDPOINT</code> or <code>SENTRY_DSN</code>. A Grafana or Traceway overlay is one compose file away.</p>
       </article>
     </div>
-    <p class="more">Step-by-step for each: <a href="https://github.com/iladin/couple-relay/blob/main/docs/DEPLOY.md">docs/DEPLOY.md</a> and <a href="https://github.com/iladin/couple-relay/blob/main/docs/PACKAGING.md">docs/PACKAGING.md</a>.</p>
+    <p class="more">Step-by-step for each: <a href="https://github.com/cobolverse/couple-relay/blob/main/docs/DEPLOY.md">docs/DEPLOY.md</a> and <a href="https://github.com/cobolverse/couple-relay/blob/main/docs/PACKAGING.md">docs/PACKAGING.md</a>.</p>
   </div>
 </section>
 
@@ -397,7 +397,7 @@ openssl rand -hex 24               # once per person
 //LINT     EXEC pre-commit ............. shellcheck shfmt actionlint yamllint gitleaks
 //SUPPLY   EXEC pinned actions ......... CodeQL, Scorecard, SBOM, provenance
 //         COND CODE 0000</code></pre>
-    <p class="more">How each suite works: <a href="https://github.com/iladin/couple-relay/blob/main/docs/TESTING.md">docs/TESTING.md</a> and <a href="https://github.com/iladin/couple-relay/blob/main/docs/FUZZING.md">docs/FUZZING.md</a>.</p>
+    <p class="more">How each suite works: <a href="https://github.com/cobolverse/couple-relay/blob/main/docs/TESTING.md">docs/TESTING.md</a> and <a href="https://github.com/cobolverse/couple-relay/blob/main/docs/FUZZING.md">docs/FUZZING.md</a>.</p>
   </div>
 </section>
 
@@ -410,14 +410,14 @@ openssl rand -hex 24               # once per person
       <caption class="visually-hidden">Documentation</caption>
       <thead><tr><th scope="col">Manual</th><th scope="col">What's in it</th></tr></thead>
       <tbody>
-        <tr><td><a href="https://github.com/iladin/couple-relay/blob/main/docs/ARCHITECTURE.md">ARCHITECTURE</a></td><td>The request path, the subprograms and the record store</td></tr>
-        <tr><td><a href="https://github.com/iladin/couple-relay/blob/main/docs/DEPLOY.md">DEPLOY</a></td><td>systemd, Cloudflare Tunnel, Tailscale Funnel, connecting Claude and ChatGPT</td></tr>
-        <tr><td><a href="https://github.com/iladin/couple-relay/blob/main/docs/PACKAGING.md">PACKAGING</a></td><td>The container image, compose files and the homelab bundle</td></tr>
-        <tr><td><a href="https://github.com/iladin/couple-relay/blob/main/docs/TESTING.md">TESTING</a></td><td>End-to-end, unit, coverage, conformance and hardening suites</td></tr>
-        <tr><td><a href="https://github.com/iladin/couple-relay/blob/main/docs/OBSERVABILITY.md">OBSERVABILITY</a></td><td>OpenTelemetry, Sentry, Traceway, and what is never sent</td></tr>
-        <tr><td><a href="https://github.com/iladin/couple-relay/blob/main/docs/FUZZING.md">FUZZING</a></td><td>The AFL++ harness and the exception-checked build</td></tr>
-        <tr><td><a href="https://github.com/iladin/couple-relay/blob/main/docs/MODERNIZATION.md">MODERNIZATION</a></td><td>The modernization plan and where the codebase stands</td></tr>
-        <tr><td><a href="https://github.com/iladin/couple-relay/tree/main/docs/adr">Decision records</a></td><td>Process per request, the C telemetry shim, source layout</td></tr>
+        <tr><td><a href="https://github.com/cobolverse/couple-relay/blob/main/docs/ARCHITECTURE.md">ARCHITECTURE</a></td><td>The request path, the subprograms and the record store</td></tr>
+        <tr><td><a href="https://github.com/cobolverse/couple-relay/blob/main/docs/DEPLOY.md">DEPLOY</a></td><td>systemd, Cloudflare Tunnel, Tailscale Funnel, connecting Claude and ChatGPT</td></tr>
+        <tr><td><a href="https://github.com/cobolverse/couple-relay/blob/main/docs/PACKAGING.md">PACKAGING</a></td><td>The container image, compose files and the homelab bundle</td></tr>
+        <tr><td><a href="https://github.com/cobolverse/couple-relay/blob/main/docs/TESTING.md">TESTING</a></td><td>End-to-end, unit, coverage, conformance and hardening suites</td></tr>
+        <tr><td><a href="https://github.com/cobolverse/couple-relay/blob/main/docs/OBSERVABILITY.md">OBSERVABILITY</a></td><td>OpenTelemetry, Sentry, Traceway, and what is never sent</td></tr>
+        <tr><td><a href="https://github.com/cobolverse/couple-relay/blob/main/docs/FUZZING.md">FUZZING</a></td><td>The AFL++ harness and the exception-checked build</td></tr>
+        <tr><td><a href="https://github.com/cobolverse/couple-relay/blob/main/docs/MODERNIZATION.md">MODERNIZATION</a></td><td>The modernization plan and where the codebase stands</td></tr>
+        <tr><td><a href="https://github.com/cobolverse/couple-relay/tree/main/docs/adr">Decision records</a></td><td>Process per request, the C telemetry shim, source layout</td></tr>
       </tbody>
     </table>
   </div>
@@ -429,8 +429,8 @@ openssl rand -hex 24               # once per person
   <span class="seq" aria-hidden="true">999900</span>
   <div class="area-b">
     <p>Built in COBOL in 2026, on purpose. The names in the simulator honor Grace Hopper and Jean Sammet, who helped give the world COBOL in 1959.</p>
-    <p><a href="https://github.com/iladin/couple-relay">Source on GitHub</a> <a href="https://github.com/iladin/couple-relay/releases">Releases</a> <a href="https://modelcontextprotocol.io">Model Context Protocol</a> <a href="https://gcc.gnu.org/gcc-15/">GCC 15, home of gcobol</a></p>
-    <p class="family">More COBOL from the same desk: <a href="https://github.com/iladin/cobolc">cobolc</a> (a C compiler written in COBOL), <a href="https://github.com/iladin/ferrobol">ferrobol</a>, <a href="https://github.com/iladin/cobol2rust">cobol2rust</a>, <a href="https://github.com/iladin/crustsmith">crustsmith</a>, and the <a href="https://iladin.github.io/Awesome-COBOL/">Awesome COBOL</a> list.</p>
+    <p><a href="https://github.com/cobolverse/couple-relay">Source on GitHub</a> <a href="https://github.com/cobolverse/couple-relay/releases">Releases</a> <a href="https://modelcontextprotocol.io">Model Context Protocol</a> <a href="https://gcc.gnu.org/gcc-15/">GCC 15, home of gcobol</a></p>
+    <p class="family">More COBOL from the same desk: <a href="https://github.com/cobolverse/cobolc">cobolc</a> (a C compiler written in COBOL), <a href="https://github.com/cobolverse/ferrobol">ferrobol</a>, <a href="https://github.com/cobolverse/cobol2rust">cobol2rust</a>, <a href="https://github.com/cobolverse/crustsmith">crustsmith</a>, and the <a href="https://iladin.github.io/Awesome-COBOL/">Awesome COBOL</a> list.</p>
   </div>
 </footer>
 

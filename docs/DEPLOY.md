@@ -6,7 +6,7 @@ These steps assume Ubuntu 26.04 LTS. On another distro, see "Other build options
 
 ```sh
 sudo apt install gcobol make socat jq curl
-git clone git@github.com:iladin/couple-relay.git && cd couple-relay
+git clone git@github.com:cobolverse/couple-relay.git && cd couple-relay
 make && make test
 ```
 
@@ -92,7 +92,7 @@ ChatGPT asks for confirmation before each `post_message` call, because it's a wr
 
 ## Docker
 
-The release workflow publishes `ghcr.io/iladin/couple-relay`. State lives in the `/data` volume. Configure with env vars or a mounted `relay.conf`:
+The release workflow publishes `ghcr.io/cobolverse/couple-relay`. State lives in the `/data` volume. Configure with env vars or a mounted `relay.conf`:
 
 ```sh
 printf 'RELAY_NAME_A=daniel\nRELAY_TOKEN_A=%s\nRELAY_NAME_B=wife\nRELAY_TOKEN_B=%s\n' \
