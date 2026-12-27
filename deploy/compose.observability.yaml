@@ -46,7 +46,7 @@ services:
     restart: unless-stopped
 
   lgtm:
-    image: grafana/otel-lgtm:0.43.0
+    image: grafana/otel-lgtm:0.44.0
     ports:
       - "127.0.0.1:3000:3000" # Grafana
     volumes:
